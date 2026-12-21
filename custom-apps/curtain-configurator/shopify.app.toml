@@ -1,0 +1,57 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "f61d50fefee5851bd631ca031438b8e8"
+application_url = "https://shopify.dev/apps/default-app-home"
+embedded = true
+name = "curtain configurator"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+# write_cart_transforms: needed to activate the cart transform function (cartTransformCreate).
+scopes = "write_cart_transforms"
+
+# Curtain Pricing Tier: app-owned so the cart transform function can read it.
+# Merchants still create and edit the entries in Shopify admin.
+[metaobjects.app.curtain_pricing_tier]
+name = "Curtain Pricing Tier"
+access.admin = "merchant_read_write"
+access.storefront = "public_read"
+
+[metaobjects.app.curtain_pricing_tier.fields.min_width]
+name = "Min width (cm)"
+type = "number_integer"
+required = true
+validations.min = 1
+
+[metaobjects.app.curtain_pricing_tier.fields.max_width]
+name = "Max width (cm)"
+type = "number_integer"
+required = true
+validations.min = 1
+
+[metaobjects.app.curtain_pricing_tier.fields.panels_required]
+name = "Panels required"
+type = "number_integer"
+required = true
+validations.min = 1
+
+[metaobjects.app.curtain_pricing_tier.fields.base_price]
+name = "Base price"
+type = "money"
+required = true
+validations.min = 0.00
+
+[metaobjects.app.curtain_pricing_tier.fields.price_per_drop_tier]
+name = "Price per drop tier"
+type = "money"
+required = true
+validations.min = 0.00
+
+[webhooks]
+api_version = "2027-01"
+
+[auth]
+redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
+
+[build]
+automatically_update_urls_on_dev = true

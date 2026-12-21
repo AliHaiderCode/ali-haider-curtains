@@ -1,0 +1,21 @@
+api_version = "2027-01"
+
+[[extensions]]
+name = "t:name"
+handle = "curtain-price"
+type = "function"
+uid = "b4e358f4-3613-14e6-2467-bc8e79011fbefce3052b"
+description = "t:description"
+
+  [[extensions.targeting]]
+  target = "cart.transform.run"
+  input_query = "src/cart_transform_run.graphql"
+  export = "cart-transform-run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+  [extensions.ui.paths]
+  create = "/"
+  details = "/"

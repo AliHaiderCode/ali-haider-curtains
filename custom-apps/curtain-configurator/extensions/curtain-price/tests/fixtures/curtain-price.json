@@ -1,0 +1,57 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "presentmentCurrencyRate": "1.0",
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "width": { "value": "180cm" },
+            "merchandise": { "__typename": "ProductVariant", "dropTier": { "jsonValue": 1 } }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "width": { "value": "50cm" },
+            "merchandise": { "__typename": "ProductVariant", "dropTier": { "jsonValue": 0 } }
+          },
+          {
+            "id": "gid://shopify/CartLine/3",
+            "width": { "value": "360cm" },
+            "merchandise": { "__typename": "ProductVariant", "dropTier": { "jsonValue": 2 } }
+          }
+        ]
+      },
+      "shop": {
+        "tiers": [
+          {
+            "minWidth": { "jsonValue": 50 },
+            "maxWidth": { "jsonValue": 120 },
+            "basePrice": { "jsonValue": { "amount": "8000.0", "currency_code": "PKR" } },
+            "pricePerDropTier": { "jsonValue": { "amount": "1500.0", "currency_code": "PKR" } }
+          },
+          {
+            "minWidth": { "jsonValue": 121 },
+            "maxWidth": { "jsonValue": 240 },
+            "basePrice": { "jsonValue": { "amount": "14000.0", "currency_code": "PKR" } },
+            "pricePerDropTier": { "jsonValue": { "amount": "2500.0", "currency_code": "PKR" } }
+          },
+          {
+            "minWidth": { "jsonValue": 241 },
+            "maxWidth": { "jsonValue": 360 },
+            "basePrice": { "jsonValue": { "amount": "20000.0", "currency_code": "PKR" } },
+            "pricePerDropTier": { "jsonValue": { "amount": "3500.0", "currency_code": "PKR" } }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": [
+        { "lineUpdate": { "cartLineId": "gid://shopify/CartLine/1", "price": { "adjustment": { "fixedPricePerUnit": { "amount": "16500.00" } } } } },
+        { "lineUpdate": { "cartLineId": "gid://shopify/CartLine/2", "price": { "adjustment": { "fixedPricePerUnit": { "amount": "8000.00" } } } } },
+        { "lineUpdate": { "cartLineId": "gid://shopify/CartLine/3", "price": { "adjustment": { "fixedPricePerUnit": { "amount": "27000.00" } } } } }
+      ]
+    }
+  }
+}

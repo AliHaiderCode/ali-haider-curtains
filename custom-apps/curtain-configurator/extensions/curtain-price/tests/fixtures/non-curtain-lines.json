@@ -1,0 +1,36 @@
+{
+  "payload": {
+    "export": "cart-transform-run",
+    "target": "cart.transform.run",
+    "input": {
+      "presentmentCurrencyRate": "1.0",
+      "cart": {
+        "lines": [
+          {
+            "id": "gid://shopify/CartLine/1",
+            "width": null,
+            "merchandise": { "__typename": "ProductVariant", "dropTier": null }
+          },
+          {
+            "id": "gid://shopify/CartLine/2",
+            "width": { "value": "500cm" },
+            "merchandise": { "__typename": "ProductVariant", "dropTier": { "jsonValue": 1 } }
+          }
+        ]
+      },
+      "shop": {
+        "tiers": [
+          {
+            "minWidth": { "jsonValue": 50 },
+            "maxWidth": { "jsonValue": 120 },
+            "basePrice": { "jsonValue": { "amount": "8000.0", "currency_code": "PKR" } },
+            "pricePerDropTier": { "jsonValue": { "amount": "1500.0", "currency_code": "PKR" } }
+          }
+        ]
+      }
+    },
+    "output": {
+      "operations": []
+    }
+  }
+}
