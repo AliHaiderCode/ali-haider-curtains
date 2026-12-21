@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "main": {
+      "type": "curtain-configurator",
+      "blocks": {
+        "swatch_ivory": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Ivory",
+            "swatch_color": "#EFE9DD"
+          }
+        },
+        "swatch_charcoal": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Charcoal",
+            "swatch_color": "#3F3F3F"
+          }
+        },
+        "swatch_sage": {
+          "type": "swatch",
+          "settings": {
+            "color_name": "Sage",
+            "swatch_color": "#9CAF88"
+          }
+        }
+      },
+      "block_order": [
+        "swatch_ivory",
+        "swatch_charcoal",
+        "swatch_sage"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

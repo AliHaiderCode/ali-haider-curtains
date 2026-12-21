@@ -1,0 +1,39 @@
+# Data the function needs to recalculate a curtain's price:
+# - the Width line item property and the variant's drop tier, per cart line
+# - every Curtain Pricing Tier entry (app-owned metaobject)
+# - the currency rate, because tier prices are in the shop's currency
+query CartTransformRunInput {
+  presentmentCurrencyRate
+  cart {
+    lines {
+      id
+      width: attribute(key: "Width") {
+        value
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          dropTier: metafield(namespace: "custom", key: "drop_tier") {
+            jsonValue
+          }
+        }
+      }
+    }
+  }
+  shop {
+    tiers: metaobjects(type: "$app:curtain_pricing_tier", first: 20) {
+      minWidth: field(key: "min_width") {
+        jsonValue
+      }
+      maxWidth: field(key: "max_width") {
+        jsonValue
+      }
+      basePrice: field(key: "base_price") {
+        jsonValue
+      }
+      pricePerDropTier: field(key: "price_per_drop_tier") {
+        jsonValue
+      }
+    }
+  }
+}

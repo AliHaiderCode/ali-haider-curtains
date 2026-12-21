@@ -1,0 +1,274 @@
+/*
+ * ============================================================================
+ * Curtain Configurator: section styles
+ * ============================================================================
+ *
+ * Styles for sections/curtain-configurator.liquid.
+ *
+ * - Scoped: every selector starts with .curtain-configurator
+ *   so nothing leaks into the rest of the theme.
+ * - Themed: colors, borders and radius use Dawn's theme variables, so the
+ *   section follows the theme settings and the selected color scheme.
+ * - Mobile first. Breakpoints: 750px (tablet), 990px (desktop, two columns).
+ */
+
+.curtain-configurator {
+  padding-top: calc(var(--section-padding-top) * 0.75);
+  padding-bottom: calc(var(--section-padding-bottom) * 0.75);
+}
+
+.curtain-configurator__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+/* Gallery */
+.curtain-configurator__slides {
+  margin: 0;
+  background-color: rgba(var(--color-foreground), 0.04);
+}
+
+.curtain-configurator__slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.curtain-configurator__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.2rem 0 0;
+}
+
+.curtain-configurator__thumb {
+  width: 7.2rem;
+  height: 7.2rem;
+  padding: 0;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.15);
+  background: none;
+  cursor: pointer;
+}
+
+.curtain-configurator__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.curtain-configurator__thumb[aria-current='true'] {
+  border-color: rgb(var(--color-foreground));
+}
+
+/* Info */
+.curtain-configurator__info,
+.curtain-configurator__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.curtain-configurator__title {
+  margin: 0;
+}
+
+.curtain-configurator__price {
+  margin: 0;
+  height: 1.3em;
+  font-size: calc(var(--font-heading-scale) * 2.4rem);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.curtain-configurator__price-note {
+  margin: 0.4rem 0 0;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* Fields */
+.curtain-configurator__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.curtain-configurator__label {
+  padding: 0;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.curtain-configurator__selected {
+  color: rgb(var(--color-foreground));
+}
+
+/* Width input */
+.curtain-configurator__input-wrap {
+  position: relative;
+  max-width: 28rem;
+}
+
+.curtain-configurator__input {
+  width: 100%;
+  height: 4.8rem;
+  padding: 0 4.4rem 0 1.5rem;
+  font: inherit;
+  font-size: 1.6rem;
+  color: rgb(var(--color-foreground));
+  background: rgb(var(--color-background));
+  border: var(--inputs-border-width) solid rgba(var(--color-foreground), var(--inputs-border-opacity));
+  border-radius: var(--inputs-radius);
+  appearance: textfield;
+}
+
+.curtain-configurator__input::-webkit-inner-spin-button,
+.curtain-configurator__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.curtain-configurator__input[aria-invalid='true'] {
+  border: 0.2rem solid rgb(var(--color-foreground));
+}
+
+.curtain-configurator__unit {
+  position: absolute;
+  top: 50%;
+  right: 1.5rem;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.6);
+  pointer-events: none;
+}
+
+.curtain-configurator__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.curtain-configurator__hint-icon {
+  display: none;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.curtain-configurator__field:has([aria-invalid='true']) .curtain-configurator__hint {
+  color: rgb(var(--color-foreground));
+}
+
+.curtain-configurator__field:has([aria-invalid='true']) .curtain-configurator__hint-icon {
+  display: flex;
+}
+
+/* Drop pills */
+.curtain-configurator__pills,
+.curtain-configurator__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.curtain-configurator__pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 8.4rem;
+  min-height: 4.4rem;
+  padding: 0.8rem 2rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.1rem;
+  border: var(--variant-pills-border-width) solid rgba(var(--color-foreground), var(--variant-pills-border-opacity));
+  border-radius: var(--variant-pills-radius);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.curtain-configurator__pill:hover span {
+  border-color: rgb(var(--color-foreground));
+}
+
+.curtain-configurator__pill input:checked + span {
+  color: rgb(var(--color-background));
+  background-color: rgb(var(--color-foreground));
+  border-color: rgb(var(--color-foreground));
+}
+
+/* Swatches */
+.curtain-configurator__swatch {
+  padding: 0.3rem;
+  border: 0.1rem solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.curtain-configurator__swatch:hover {
+  border-color: rgba(var(--color-foreground), 0.4);
+}
+
+.curtain-configurator__swatch:has(input:checked) {
+  border-color: rgb(var(--color-foreground));
+}
+
+.curtain-configurator__chip {
+  display: block;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background-color: var(--swatch-color);
+  background-image: var(--swatch-image, none);
+  background-size: cover;
+  box-shadow: inset 0 0 0 0.1rem rgba(var(--color-foreground), 0.15);
+}
+
+.curtain-configurator__input:focus-visible,
+.curtain-configurator__thumb:focus-visible,
+.curtain-configurator__pill input:focus-visible + span,
+.curtain-configurator__swatch:has(input:focus-visible) {
+  outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
+  outline-offset: 0.3rem;
+}
+
+/* Submit + error */
+.curtain-configurator__form .button {
+  min-height: 5rem;
+}
+
+.curtain-configurator__error {
+  margin: -1rem 0 0;
+  min-height: 1.5em;
+  font-size: 1.3rem;
+}
+
+.curtain-configurator__description {
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.1);
+}
+
+/* Tablet + desktop */
+@media screen and (min-width: 750px) {
+  .curtain-configurator {
+    padding-top: var(--section-padding-top);
+    padding-bottom: var(--section-padding-bottom);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .curtain-configurator__grid {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 5rem;
+  }
+
+  .curtain-configurator__media {
+    position: sticky;
+    top: 3rem;
+  }
+}
